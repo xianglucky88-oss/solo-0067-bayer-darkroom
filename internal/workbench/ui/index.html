@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>析色暗房 · Bayer RAW 显影</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>析色暗房 · Bayer RAW 显影</h1>
+        <p>从单通道 Bayer 采样重建彩色图像，检查线性过曝并下载显影结果。</p>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="toolbar">
+        <button id="demo" type="button">载入演示</button>
+        <button form="controls" id="run">运行处理</button>
+        <button id="save" type="button" disabled>下载结果</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="layout">
+        <section aria-label="输入">
+          <form id="controls"></form>
+          <div id="asset">
+            <label>载入 Bayer P5 PGM<input type="file" accept=".pgm,image/x-portable-graymap" id="media"></label>
+          </div>
+          <details>
+            <summary>高级 JSON 输入</summary>
+            <label>
+              处理请求
+              <textarea id="request" rows="10" spellcheck="false"></textarea>
+            </label>
+            <label>
+              载入请求文件
+              <input type="file" id="json-file" accept=".json,application/json">
+            </label>
+          </details>
+        </section>
+        <section id="result" aria-label="处理结果" aria-live="polite">
+          <p>等待处理结果</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
