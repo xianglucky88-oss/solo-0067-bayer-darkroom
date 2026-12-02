@@ -1,3 +1,26 @@
+# Build outputs
+/bin/
+/build/
 /dist/
-/*.exe
 /bayer-darkroom
+/solo-0067-bayer-darkroom
+/*.exe
+*.test
+*.prof
+/coverage.out
+
+# Local environment and Go workspace
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+.envrc
+.envrc.local
+/go.work
+/go.work.sum
+
+# OS metadata
+.DS_Store
+Thumbs.db
