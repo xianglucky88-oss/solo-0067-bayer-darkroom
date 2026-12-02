@@ -1,9 +1,10 @@
-import { get, run } from './http.js';
+import { get, run, runRolling } from './http.js';
 import { mount } from './form.js';
 import { editor } from './request.js';
 import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
+import { presentRolling } from './rolling.js';
 import { bindAsset } from './asset.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
@@ -36,12 +37,17 @@ async function process(input) {
   save.disabled = true;
   message('处理中…');
   try {
-    const data = await run(input);
+    const rolling = byId('mode') && byId('mode').value === 'rolling';
+    const data = await (rolling ? runRolling(input) : run(input));
     if (id !== revision) return;
-    present(target, data, input, replacement => {
-      set(replacement);
-      return process(replacement);
-    });
+    if (rolling) {
+      presentRolling(target, data);
+    } else {
+      present(target, data, input, replacement => {
+        set(replacement);
+        return process(replacement);
+      });
+    }
     output = data;
     save.disabled = false;
     message('处理完成');
