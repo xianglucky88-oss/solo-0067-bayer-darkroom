@@ -3,46 +3,168 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>析色暗房 · Bayer RAW 显影</title>
+    <title>析色暗房 · Bayer RAW 显影与条带拼片</title>
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <header>
       <div class="shell">
         <h1>析色暗房 · Bayer RAW 显影</h1>
-        <p>从单通道 Bayer 采样重建彩色图像，检查线性过曝并下载显影结果。</p>
+        <p>从单通道 Bayer 采样重建彩色图像：单片显影，或把扫描台交付的矩形条带登记、找回落位、拼片并下载完整 16 位线性 PNG。</p>
       </div>
     </header>
+    <nav class="shell tabs" aria-label="工作模式">
+      <button id="tab-single" type="button" class="tab active" role="tab" aria-selected="true" aria-controls="mode-single">单片显影（≤768 / 40 万像素）</button>
+      <button id="tab-mosaic" type="button" class="tab" role="tab" aria-selected="false" aria-controls="mode-mosaic">条带拼片（整图可达 4096×4096）</button>
+    </nav>
     <main class="shell">
-      <div class="toolbar">
-        <button id="demo" type="button">载入演示</button>
-        <button form="controls" id="run">运行处理</button>
-        <button id="save" type="button" disabled>下载结果</button>
-        <span id="status" role="status"></span>
+      <div id="mode-single" role="tabpanel" aria-labelledby="tab-single">
+        <div class="toolbar">
+          <button id="demo" type="button">载入演示</button>
+          <button form="controls" id="run">运行处理</button>
+          <button id="save" type="button" disabled>下载结果</button>
+          <span id="status" role="status"></span>
+        </div>
+        <div class="layout">
+          <section aria-label="输入">
+            <form id="controls"></form>
+            <div id="asset">
+              <label>载入 Bayer P5 PGM<input type="file" accept=".pgm,image/x-portable-graymap" id="media"></label>
+            </div>
+            <details>
+              <summary>高级 JSON 输入</summary>
+              <label>
+                处理请求
+                <textarea id="request" rows="10" spellcheck="false"></textarea>
+              </label>
+              <label>
+                载入请求文件
+                <input type="file" id="json-file" accept=".json,application/json">
+              </label>
+            </details>
+          </section>
+          <section id="result" aria-label="处理结果" aria-live="polite">
+            <p>等待处理结果</p>
+          </section>
+        </div>
       </div>
-      <div class="layout">
-        <section aria-label="输入">
-          <form id="controls"></form>
-          <div id="asset">
-            <label>载入 Bayer P5 PGM<input type="file" accept=".pgm,image/x-portable-graymap" id="media"></label>
-          </div>
-          <details>
-            <summary>高级 JSON 输入</summary>
-            <label>
-              处理请求
-              <textarea id="request" rows="10" spellcheck="false"></textarea>
-            </label>
-            <label>
-              载入请求文件
-              <input type="file" id="json-file" accept=".json,application/json">
-            </label>
-          </details>
-        </section>
-        <section id="result" aria-label="处理结果" aria-live="polite">
-          <p>等待处理结果</p>
-        </section>
+
+      <div id="mode-mosaic" role="tabpanel" aria-labelledby="tab-mosaic" hidden>
+        <div class="toolbar">
+          <button id="m-new" type="button">新建拼片会话</button>
+          <button id="m-demo1" type="button">载入验收场景（第一轮）</button>
+          <button id="m-demo2" type="button" disabled>补传第二轮条带 E</button>
+          <button id="m-refresh" type="button">刷新状态</button>
+          <span id="m-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="layout mosaic-layout">
+          <section aria-label="条带登记与材料">
+            <fieldset class="panel-field">
+              <legend>整图与显影设置（对所有条带生效）</legend>
+              <div class="grid2">
+                <label for="m-width">整图宽（像素，留空自动）
+                  <input id="m-width" type="number" min="4" max="4096" step="1" placeholder="自动">
+                </label>
+                <label for="m-height">整图高（像素，留空取标尺高）
+                  <input id="m-height" type="number" min="4" max="4096" step="1" placeholder="自动">
+                </label>
+                <label for="m-pattern">滤色阵列（按原感光位置定相位）
+                  <select id="m-pattern">
+                    <option>RGGB</option><option>BGGR</option><option>GRBG</option><option>GBRG</option>
+                  </select>
+                </label>
+                <label for="m-method">重建方式
+                  <select id="m-method">
+                    <option value="bilinear">双线性</option>
+                    <option value="nearest">最近通道</option>
+                  </select>
+                </label>
+                <label for="m-black">黑点 0–0.4
+                  <input id="m-black" type="number" min="0" max="0.4" step="0.005" value="0">
+                </label>
+                <label for="m-white">白点 0.5–1
+                  <input id="m-white" type="number" min="0.5" max="1" step="0.005" value="1">
+                </label>
+                <label for="m-red">红通道增益
+                  <input id="m-red" type="number" min="0.25" max="4" step="0.01" value="1">
+                </label>
+                <label for="m-blue">蓝通道增益
+                  <input id="m-blue" type="number" min="0.25" max="4" step="0.01" value="1">
+                </label>
+                <label for="m-ev">曝光挡数
+                  <input id="m-ev" type="number" min="-4" max="4" step="0.1" value="0">
+                </label>
+                <div class="field-action">
+                  <button id="m-save-settings" type="button">应用设置</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="panel-field">
+              <legend>完整边缘标尺参考图</legend>
+              <label for="m-ruler-file">上传同次扫描的完整标尺（PGM 或 PNG，局部污迹可容忍）
+                <input id="m-ruler-file" type="file" accept=".pgm,.png,image/x-portable-graymap,image/png">
+              </label>
+              <p id="m-ruler-info" class="hint">尚未上传标尺参考。</p>
+            </fieldset>
+
+            <fieldset class="panel-field">
+              <legend id="m-strip-form-title">逐条登记条带</legend>
+              <input type="hidden" id="m-strip-replacing">
+              <div class="grid2">
+                <label for="m-strip-id">条带编号（留空自动生成；替换时用行内按钮）
+                  <input id="m-strip-id" type="text" autocomplete="off" placeholder="如 strip-01">
+                </label>
+                <label for="m-strip-label">条带名称 / 备注
+                  <input id="m-strip-label" type="text" autocomplete="off" placeholder="如 顶部条带">
+                </label>
+                <label for="m-strip-file">条带 PGM（P5，8/16 位，工作台可读）
+                  <input id="m-strip-file" type="file" accept=".pgm,image/x-portable-graymap">
+                </label>
+                <label for="m-strip-ruler">本条附带的标尺段（可选 PGM/PNG）
+                  <input id="m-strip-ruler" type="file" accept=".pgm,.png,image/x-portable-graymap,image/png">
+                </label>
+                <label for="m-x0">横向范围起点 x0（记录准确）
+                  <input id="m-x0" type="number" step="1" value="0">
+                </label>
+                <label for="m-x1">横向范围终点 x1（须等于 x0+PGM 宽）
+                  <input id="m-x1" type="number" step="1">
+                </label>
+                <label for="m-yhint">起始行记录值 yHint（可能偏一行）
+                  <input id="m-yhint" type="number" step="1">
+                </label>
+                <label for="m-ytol">起始行不确定范围 ±（小范围）
+                  <input id="m-ytol" type="number" min="0" max="256" step="1" value="8">
+                </label>
+              </div>
+              <div class="inline">
+                <button id="m-strip-submit" type="button">登记条带</button>
+                <button id="m-strip-cancel-replace" type="button" hidden>取消替换</button>
+              </div>
+              <p class="hint">条带可乱序登记；同一编号再次提交或用行内「替换」即更换材料，其余条带无需重传。</p>
+            </fieldset>
+
+            <h3>已登记条带 <span id="m-strip-count" class="count-badge">0</span></h3>
+            <div id="m-strip-table" class="strip-table-wrap"><p class="hint">暂无条带。</p></div>
+
+            <fieldset class="panel-field">
+              <legend>实测点溯源</legend>
+              <div class="inline point-query">
+                <label for="m-point-x">x<input id="m-point-x" type="number" step="1" style="width:7em"></label>
+                <label for="m-point-y">y<input id="m-point-y" type="number" step="1" style="width:7em"></label>
+                <button id="m-point-query" type="button">查询该点来自哪些条带</button>
+              </div>
+              <div id="m-point-result"></div>
+            </fieldset>
+          </section>
+
+          <section id="m-output" aria-label="拼片分析与交付" aria-live="polite">
+            <p>尚未创建拼片会话。点击「新建拼片会话」开始，或点「载入验收场景」查看完整验收剧情。</p>
+          </section>
+        </div>
       </div>
     </main>
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/mosaic/mosaic-app.js"></script>
   </body>
 </html>
