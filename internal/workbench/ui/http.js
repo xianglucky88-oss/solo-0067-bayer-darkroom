@@ -13,3 +13,12 @@ export function run(input) {
     body: JSON.stringify(input)
   });
 }
+export function runFlat(input) {
+  return get('/api/flat', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(input)
+  });
+}

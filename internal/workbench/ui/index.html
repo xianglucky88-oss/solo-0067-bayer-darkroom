@@ -10,11 +10,17 @@
     <header>
       <div class="shell">
         <h1>析色暗房 · Bayer RAW 显影</h1>
-        <p>从单通道 Bayer 采样重建彩色图像，检查线性过曝并下载显影结果。</p>
+        <p>从单通道 Bayer 采样重建彩色图像，检查线性过曝并下载显影结果；平场模式用多张平场建立按传感器坐标、四种滤色位置分别校正的可复用暗角校正。</p>
       </div>
     </header>
     <main class="shell">
       <div class="toolbar">
+        <label class="mode-pick" for="mode">处理模式
+          <select id="mode">
+            <option value="develop">Bayer 显影</option>
+            <option value="flat">平场校正（多平场复用 · 裁幅一致 · 噪声核验）</option>
+          </select>
+        </label>
         <button id="demo" type="button">载入演示</button>
         <button form="controls" id="run">运行处理</button>
         <button id="save" type="button" disabled>下载结果</button>

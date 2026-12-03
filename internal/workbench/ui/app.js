@@ -1,9 +1,10 @@
-import { get, run } from './http.js';
+import { get, run, runFlat } from './http.js';
 import { mount } from './form.js';
 import { editor } from './request.js';
 import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
+import { presentFlat } from './flat.js';
 import { bindAsset } from './asset.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
@@ -11,6 +12,7 @@ const save = byId('save');
 const target = byId('result');
 const message = status(byId('status'));
 const report = error => message(error.message, true);
+const flatMode = () => byId('mode')?.value === 'flat';
 const setFields = mount(form, (key, value) => {
   try {
     edit.write({
@@ -36,12 +38,17 @@ async function process(input) {
   save.disabled = true;
   message('处理中…');
   try {
-    const data = await run(input);
+    const flat = flatMode();
+    const data = await (flat ? runFlat(input) : run(input));
     if (id !== revision) return;
-    present(target, data, input, replacement => {
-      set(replacement);
-      return process(replacement);
-    });
+    if (flat) {
+      presentFlat(target, data);
+    } else {
+      present(target, data, input, replacement => {
+        set(replacement);
+        return process(replacement);
+      });
+    }
     output = data;
     save.disabled = false;
     message('处理完成');
@@ -52,7 +59,8 @@ async function process(input) {
 async function reset() {
   const id = ++revision;
   try {
-    const input = await get('/api/demo');
+    const path = flatMode() ? '/api/flat-demo' : '/api/demo';
+    const input = await get(path);
     if (id === revision) {
       set(input);
       await process(input);
@@ -70,6 +78,7 @@ form.addEventListener('submit', event => {
   }
 });
 byId('demo').addEventListener('click', reset);
+byId('mode')?.addEventListener('change', reset);
 save.addEventListener('click', () => download('bayer-darkroom-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
 reset();
