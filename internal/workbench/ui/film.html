@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>析色暗房 · 双档负片显影</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>析色暗房 · 双档彩色负片显影</h1>
+        <p>融合两档扫描灯的 Bayer 采样，按片基、黑电平与可靠读数范围显影线性正片，并标出无法还原的颜色。</p>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="toolbar">
+        <button id="film-demo" type="button">载入双档演示</button>
+        <button id="film-run" type="button">运行显影</button>
+        <button id="film-save" type="button" disabled>下载结果 JSON</button>
+        <a href="/">返回单档 Bayer 显影</a>
+        <span id="film-status" role="status"></span>
+      </div>
+      <div class="layout">
+        <section aria-label="输入">
+          <details open>
+            <summary>双档胶片请求（JSON）</summary>
+            <label>
+              处理请求
+              <textarea id="film-request" rows="14" spellcheck="false"></textarea>
+            </label>
+            <label>
+              载入请求文件
+              <input type="file" id="film-json" accept=".json,application/json">
+            </label>
+          </details>
+        </section>
+        <section id="film-result" aria-live="polite">
+          <p>等待处理结果</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/film-app.js"></script>
+  </body>
+</html>
