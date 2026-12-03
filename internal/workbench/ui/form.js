@@ -5,12 +5,15 @@ export function mount(form, update) {
     key,
     label,
     options,
+    checkbox,
     min,
     max,
     step
   }) => {
-    const control = element(options ? 'select' : 'input');
-    if (options) {
+    const control = element(checkbox ? 'input' : options ? 'select' : 'input');
+    if (checkbox) {
+      control.type = 'checkbox';
+    } else if (options) {
       for (const [value, name] of options) {
         const option = element('option', name);
         option.value = value;
@@ -26,12 +29,15 @@ export function mount(form, update) {
       });
     }
     control.addEventListener('change', () => {
-      if (control.checkValidity()) update(key, options ? control.value : control.valueAsNumber);
+      if (checkbox || control.checkValidity()) update(key, checkbox ? control.checked : control.valueAsNumber);
     });
     form.append(labeled(label, control));
     return [key, control];
   });
   return input => {
-    for (const [key, control] of controls) control.value = input[key] ?? '';
+    for (const [key, control] of controls) {
+      if (control.type === 'checkbox') control.checked = Boolean(input[key]);
+      else control.value = input[key] ?? '';
+    }
   };
 }

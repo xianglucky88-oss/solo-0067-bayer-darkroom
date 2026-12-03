@@ -36,4 +36,8 @@ export const fields = [{
   min: -4,
   max: 4,
   step: 0.1
+}, {
+  key: 'recover',
+  label: '高光修复（区分原片失证 / 局部可修复 / 输出触白）',
+  checkbox: true
 }];
