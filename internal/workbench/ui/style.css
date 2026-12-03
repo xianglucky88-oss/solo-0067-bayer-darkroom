@@ -159,3 +159,66 @@ output {
     grid-template-columns:1fr;
   }
 }
+
+.navlink,.filebtn {
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  border:1px solid #59696e;
+  border-radius:.35rem;
+  padding:.4em .6em;
+  color:inherit;
+  text-decoration:none;
+  background:#10191d;
+  cursor:pointer;
+  font:inherit;
+}
+
+.filebtn input {
+  display:none;
+}
+
+.metricgrid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));
+  gap:.7rem;
+  margin:.8rem 0 1.2rem;
+}
+
+.metric {
+  border:1px solid #43555a;
+  border-radius:.5rem;
+  background:#10191d;
+  padding:.7rem .9rem;
+  display:grid;
+  gap:.2rem;
+}
+
+.metric span {
+  color:#c6d0cc;
+  font-size:.85rem;
+}
+
+.metric strong {
+  font-size:1.15rem;
+  font-variant-numeric:tabular-nums;
+  color:var(--accent);
+}
+
+.badge {
+  display:inline-block;
+  padding:.1em .55em;
+  border-radius:999px;
+  font-size:.85rem;
+  font-weight:700;
+}
+
+.badge.ok {
+  background:#1f3d2b;
+  color:#a4e985;
+}
+
+.badge.bad {
+  background:#4a2220;
+  color:#ffb9a7;
+}

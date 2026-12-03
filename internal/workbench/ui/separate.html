@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>双面透色分离 · 析色暗房</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>析色暗房 · 双面透色分离</h1>
+        <p>用空白归一与同批参考标定，从正反两面 Bayer RAW 中分离直接墨迹与背面透印，标出无法还原范围。</p>
+        <nav class="toolbar" style="margin-bottom:0">
+          <a class="navlink" href="/">← Bayer 显影工作台</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="toolbar">
+        <button id="demo" type="button">载入并运行完整合成样例</button>
+        <button id="run" type="button">运行文本框中的任务 JSON</button>
+        <label class="filebtn">载入任务文件
+          <input type="file" id="job-file" accept=".json,application/json" hidden>
+        </label>
+        <span id="status" role="status"></span>
+      </div>
+      <details>
+        <summary>高级：任务 JSON（参考片 / 标定 / 验收 / 目标，图像为 base64 PGM/PNG）</summary>
+        <textarea id="job" rows="10" spellcheck="false" placeholder="可由 bayer-darkroom demo-job 生成，或粘贴 /api/separate-demo 的返回"></textarea>
+      </details>
+      <section id="result" aria-live="polite">
+        <p>点击“载入并运行完整合成样例”查看端到端标定、分离与独立样片验收结果。</p>
+      </section>
+    </main>
+    <script type="module" src="/separate.js"></script>
+  </body>
+</html>
