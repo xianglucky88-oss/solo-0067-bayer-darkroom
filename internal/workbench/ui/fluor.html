@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>析色暗房 · 荧光对比</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>析色暗房 · 荧光对比</h1>
+        <p>用可见补光与紫外灯的多张 Bayer RAW 校准光量、分离荧光，对准处理前后两组照片，查看并下载带符号的荧光差值。</p>
+        <nav class="tabs">
+          <a href="/">单张显影</a>
+          <a href="/fluor.html" aria-current="page">荧光对比</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="toolbar">
+        <button id="demo" type="button">载入演示</button>
+        <button id="run" type="button">运行处理</button>
+        <button id="save" type="button" disabled>下载结果 JSON</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="layout">
+        <section aria-label="输入">
+          <h2>输入</h2>
+          <p id="summary">尚未载入输入</p>
+          <details>
+            <summary>高级 JSON 输入</summary>
+            <label>
+              处理请求
+              <textarea id="request" rows="14" spellcheck="false"></textarea>
+            </label>
+            <label>
+              载入请求文件
+              <input type="file" id="json-file" accept=".json,application/json">
+            </label>
+          </details>
+        </section>
+        <section id="result" aria-label="处理结果" aria-live="polite">
+          <p>等待处理结果</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/fluor.js"></script>
+  </body>
+</html>

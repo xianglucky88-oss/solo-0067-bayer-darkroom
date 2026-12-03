@@ -34,6 +34,26 @@ header p {
   color:#c6d0cc;
 }
 
+.tabs {
+  display:flex;
+  gap:.5rem;
+  margin-top:.6rem;
+}
+
+.tabs a {
+  padding:.3rem .8rem;
+  border:1px solid #425157;
+  border-radius:.4rem;
+  text-decoration:none;
+  color:#c6d0cc;
+}
+
+.tabs a[aria-current="page"] {
+  color:var(--accent);
+  border-color:var(--accent);
+  font-weight:700;
+}
+
 .toolbar,.inline {
   display:flex;
   align-items:center;
