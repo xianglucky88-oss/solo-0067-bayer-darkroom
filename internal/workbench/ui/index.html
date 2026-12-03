@@ -3,18 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>析色暗房 · Bayer RAW 显影</title>
+    <title>析色暗房 · Bayer RAW 显影与卡面校色</title>
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <header>
       <div class="shell">
-        <h1>析色暗房 · Bayer RAW 显影</h1>
-        <p>从单通道 Bayer 采样重建彩色图像，检查线性过曝并下载显影结果。</p>
+        <h1>析色暗房 · Bayer RAW 显影与证据校色</h1>
+        <p>从单通道 Bayer 采样重建彩色图像；在同一张原片上圈出由暗到亮的中性卡面，按直接测量拟合跨亮度校正，并标出字线缺证位置。</p>
       </div>
     </header>
     <main class="shell">
       <div class="toolbar">
+        <label for="mode">工作台模式
+          <select id="mode">
+            <option value="develop">基础显影</option>
+            <option value="cards">卡面圈选 · 中性校准</option>
+          </select>
+        </label>
         <button id="demo" type="button">载入演示</button>
         <button form="controls" id="run">运行处理</button>
         <button id="save" type="button" disabled>下载结果</button>
@@ -23,6 +29,19 @@
       <div class="layout">
         <section aria-label="输入">
           <form id="controls"></form>
+          <div id="card-panel" class="card-panel" hidden>
+            <div class="card-tools" role="toolbar" aria-label="圈选工具">
+              <button type="button" data-tool="rect" class="tool active">矩形圈选</button>
+              <button type="button" data-tool="free" class="tool">自由圈出</button>
+              <button type="button" data-tool="select" class="tool">选择 / 删除</button>
+              <button type="button" id="card-delete" class="tool danger" disabled>删除选中卡面</button>
+              <span id="card-hint" class="card-hint">在原片上拖出矩形，或用自由圈选围出一块中性卡面。</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="card-canvas" width="360" height="220" aria-label="原片圈选画布"></canvas>
+            </div>
+            <div id="card-list" class="card-list" aria-live="polite"></div>
+          </div>
           <div id="asset">
             <label>载入 Bayer P5 PGM<input type="file" accept=".pgm,image/x-portable-graymap" id="media"></label>
           </div>

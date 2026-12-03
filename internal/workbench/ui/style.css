@@ -159,3 +159,147 @@ output {
     grid-template-columns:1fr;
   }
 }
+
+/* 卡面圈选校准工作台 */
+.card-panel {
+  border-top: 1px solid #43555a;
+  padding-top: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.card-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.tool.active {
+  background: var(--accent);
+  color: #102021;
+  font-weight: 700;
+}
+
+.card-hint {
+  flex-basis: 100%;
+  color: #c6d0cc;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.canvas-wrap {
+  border: 1px solid #59696e;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background: #0b1417;
+}
+
+#card-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.card-list {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+}
+
+.card-list-empty {
+  color: #c6d0cc;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #43555a;
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  background: #132024;
+}
+
+.card-row.selected {
+  border-color: var(--accent);
+}
+
+.card-name {
+  flex: 1;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  padding: 0.1em 0.2em;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-badge {
+  font-size: 0.78rem;
+  padding: 0.1em 0.55em;
+  border-radius: 1rem;
+  white-space: nowrap;
+}
+
+.card-badge.ok {
+  background: rgba(126, 224, 138, 0.16);
+  color: #9df0ac;
+}
+
+.card-badge.bad {
+  background: rgba(255, 138, 114, 0.16);
+  color: #ffb9a7;
+}
+
+.card-badge.pending {
+  background: rgba(246, 189, 132, 0.16);
+  color: #f6bd84;
+}
+
+.card-del {
+  background: transparent;
+  border: 1px solid #59696e;
+  color: #ffb9a7;
+  padding: 0 0.55em;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.cal-ok {
+  color: #9df0ac;
+}
+
+.cal-bad {
+  color: #ffb9a7;
+  font-weight: 600;
+}
+
+.consistency-badge {
+  background: rgba(126, 224, 138, 0.12);
+  border: 1px solid #4f8a5c;
+  color: #b9f5c4;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.4rem;
+}
+
+.marker-legend {
+  color: #c6d0cc;
+  font-size: 0.85rem;
+  border-top: 1px solid #43555a;
+  padding-top: 0.6rem;
+  margin-top: 1rem;
+}
+
+#result h4 {
+  margin: 0.9rem 0 0.4rem;
+  color: #e6ece8;
+}
