@@ -5,6 +5,7 @@ import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
 import { bindAsset } from './asset.js';
+import { bindCalibration } from './calibration.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
 const save = byId('save');
@@ -72,4 +73,5 @@ form.addEventListener('submit', event => {
 byId('demo').addEventListener('click', reset);
 save.addEventListener('click', () => download('bayer-darkroom-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
+bindCalibration(byId('calibration'), edit.read, set, process, report);
 reset();

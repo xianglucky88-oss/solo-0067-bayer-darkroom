@@ -1,6 +1,7 @@
-export function element(tag, text) {
+export function element(tag, text, children) {
   const item = document.createElement(tag);
-  if (text !== undefined) item.textContent = text;
+  if (text !== undefined && text !== null) item.textContent = text;
+  if (children) for (const child of children) if (child) item.append(child);
   return item;
 }
 export function labeled(text, control) {

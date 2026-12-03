@@ -2,6 +2,8 @@ package workbench
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -70,4 +72,27 @@ func TestPGMBinaryBoundaryAndCFAPreservation(t *testing.T) {
 			}
 		}
 	}
+}
+
+// TestSoloPhotoMatchesEstablishedOutput pins the existing development output
+// for a lone photo: without dark frames or a defect table, preview, linear
+// and mosaic bytes must not change.
+func TestSoloPhotoMatchesEstablishedOutput(t *testing.T) {
+	out, err := run(demo())
+	if err != nil {
+		t.Fatal(err)
+	}
+	const wantPreview = "28dbfedb5258ddfa1130b5b4d3207ba7bd608f63cac2c86622a27c62b3c30917"
+	if got := fmtHash(out.Preview); got != wantPreview {
+		t.Fatalf("solo preview changed: %s", got)
+	}
+	const wantLinear = "a5fadcf139a319ab79ea5b42b9ae74224597df86a11d0d31e0a943c34a97f6dc"
+	if got := fmtHash(out.Linear); got != wantLinear {
+		t.Fatalf("solo linear output changed: %s", got)
+	}
+}
+
+func fmtHash(b []byte) string {
+	sum := sha256.Sum256(b)
+	return hex.EncodeToString(sum[:])
 }

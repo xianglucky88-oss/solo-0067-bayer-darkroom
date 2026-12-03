@@ -26,6 +26,13 @@
           <div id="asset">
             <label>载入 Bayer P5 PGM<input type="file" accept=".pgm,image/x-portable-graymap" id="media"></label>
           </div>
+          <div id="calibration">
+            <label>载入多张遮光 P5 PGM（可多选）<input type="file" accept=".pgm,image/x-portable-graymap" id="dark-frames" multiple></label>
+            <p class="hint" id="dark-count">未载入遮光片</p>
+            <label>载入坏点表（原片坐标）<input type="file" accept=".txt,.csv,.json,text/plain,application/json" id="defect-table"></label>
+            <p class="hint" id="defect-count">未载入坏点表</p>
+            <button id="clear-dark" type="button">清除校准材料</button>
+          </div>
           <details>
             <summary>高级 JSON 输入</summary>
             <label>

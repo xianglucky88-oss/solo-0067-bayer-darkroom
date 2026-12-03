@@ -1,3 +1,5 @@
+import { bytesToBase64 } from './base64.js';
+
 export function bindAsset(target, read, set, process, report) {
   const input = target.querySelector('input');
   input.addEventListener('change', async () => {
@@ -5,12 +7,10 @@ export function bindAsset(target, read, set, process, report) {
     if (!file) return;
     try {
       if (file.size > 1000000) throw new Error('PGM 文件过大');
-      const buffer = new Uint8Array(await file.arrayBuffer());
-      let text = '';
-      for (let i = 0; i < buffer.length; i += 8192) text += String.fromCharCode(...buffer.subarray(i, i + 8192));
+      const bytes = new Uint8Array(await file.arrayBuffer());
       const req = {
         ...read(),
-        raw: btoa(text)
+        raw: bytesToBase64(bytes)
       };
       set(req);
       await process(req);

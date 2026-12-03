@@ -159,3 +159,19 @@ output {
     grid-template-columns:1fr;
   }
 }
+
+.hint {
+  color:#9fb0ac;
+  font-size:.9rem;
+  margin:.2rem 0 .8rem;
+}
+
+#calibration {
+  border-top:1px solid #43555a;
+  padding-top:.7rem;
+  margin-top:.4rem;
+}
+
+section h3 {
+  margin-top:1.2rem;
+}

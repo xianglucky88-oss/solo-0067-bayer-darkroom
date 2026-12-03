@@ -18,5 +18,5 @@ func demo() request {
 			raw = binary.BigEndian.AppendUint16(raw, uint16(math.Round(val*levels)))
 		}
 	}
-	return request{raw, "RGGB", "bilinear", .025, 1, 1.30, 1.39, .55}
+	return request{Raw: raw, Pattern: "RGGB", Method: "bilinear", Black: .025, White: 1, Red: 1.30, Blue: 1.39, EV: .55}
 }
